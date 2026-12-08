@@ -3,7 +3,7 @@ export default function Mark({ compact = false, onDark = false }) {
     <span className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className={`grid size-9 place-items-center rounded-[10px] ${
+        className={`rock grid size-9 place-items-center rounded-[10px] ${
           onDark
             ? "bg-white/10 text-white"
             : "bg-accent text-white"

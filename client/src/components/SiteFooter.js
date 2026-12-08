@@ -12,7 +12,7 @@ const explore = [
 const account = [
   { href: "/login", label: "Sign in" },
   { href: "/signup", label: "Create an account" },
-  { href: "/check-in", label: "Check in to a lecture" },
+  { href: "/#how", label: "How a lecture runs" },
 ];
 
 export default function SiteFooter() {
@@ -38,12 +38,12 @@ export default function SiteFooter() {
             <ul className="mt-4 space-y-3">
               {explore.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-sm text-white/70 transition-colors hover:text-white"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

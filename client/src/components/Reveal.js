@@ -2,17 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ children, delay = 0, className = "" }) {
+const variants = new Set([
+  "rise",
+  "left",
+  "right",
+  "scale",
+  "blur",
+  "mask",
+]);
+
+export default function Reveal({
+  children,
+  delay = 0,
+  className = "",
+  variant = "rise",
+  as: Tag = "div",
+}) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+  const key = variants.has(variant) ? variant : "rise";
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
+      const id = setTimeout(() => setVisible(true), 0);
+      return () => clearTimeout(id);
     }
 
     // Never leave content hidden if the observer does not fire.
@@ -39,12 +55,12 @@ export default function Reveal({ children, delay = 0, className = "" }) {
   }, []);
 
   return (
-    <div
+    <Tag
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal reveal-${key} ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

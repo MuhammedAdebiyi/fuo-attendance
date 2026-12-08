@@ -3,27 +3,37 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import Arrow from "@/components/Arrow";
+import Hero from "@/components/Hero";
+import Counter from "@/components/Counter";
+import Steps from "@/components/Steps";
+import Showcase from "@/components/Showcase";
+import LiveLog from "@/components/LiveLog";
+import TiltCard from "@/components/TiltCard";
 
 const steps = [
   {
     n: "01",
-    title: "The lecturer starts the session",
-    body: "At the top of the hour the lecturer presses start and a code appears on the projector. The code changes every minute, so a photo taken in the corridor is useless by the time anyone shares it.",
+    title: "The lecturer opens the session",
+    meta: "10:00 · Hall B · CSC 304",
+    body: "One tap at the top of the hour and a code appears on the projector. It rotates every sixty seconds, so the photo somebody takes in the corridor is already dead by the time it reaches the group chat.",
   },
   {
     n: "02",
-    title: "Students scan the code once",
-    body: "Each student points their phone at the screen and they are marked present. One scan per person, tied to the course they actually registered for. Borrowed phones and shared codes do not work.",
+    title: "Students scan once, from their seat",
+    meta: "10:00 — 10:10 · on time",
+    body: "One scan per person, tied to the course they actually registered for. Borrowed phones, shared screenshots and students registered for a different course are rejected on the spot, and the rejection is logged.",
   },
   {
     n: "03",
-    title: "Late arrivals are counted, not guessed",
-    body: "The first ten minutes count as on time, the next twenty as late. After that a student is absent, unless their lecturer marks them in by hand with a reason written down.",
+    title: "Late is counted, not argued",
+    meta: "10:10 — 10:30 · late",
+    body: "The first ten minutes are on time, the next twenty are late, and after that a student is absent unless the lecturer marks them in by hand with a written reason. No shouting across the hall.",
   },
   {
     n: "04",
-    title: "The register closes on its own",
-    body: "When the lecture ends the register is finished and stored against the course. Nothing has to be typed up afterwards, and nobody has to remember who was there.",
+    title: "The register closes itself",
+    meta: "10:58 · stored",
+    body: "When the lecture ends the register is finished, signed and filed against the course. Nobody types anything up later, and nobody has to reconstruct who was in the room from memory.",
   },
 ];
 
@@ -31,72 +41,101 @@ const people = [
   {
     tag: "Students",
     title: "Know where you stand, all term",
-    body: "Scan once and you are marked in. Your attendance for every course is visible the whole term, so a low score is something you see in week four, not a shock when results come out.",
+    body: "Scan once and you are marked in. Your percentage for every course sits on your dashboard the whole semester, so a score slipping in week four is something you see in week four.",
+    stat: "91.4%",
+    statLabel: "average across your courses",
   },
   {
     tag: "Lecturers",
     title: "Take the roll without stopping the lecture",
-    body: "Start a session, show the code, keep teaching. The screen tells you how many of your students are in the room, and late arrivals land in their own column.",
+    body: "Open the session, project the code, keep talking. The screen counts the room for you and late arrivals land in their own column while you are still at the board.",
+    stat: "0",
+    statLabel: "minutes of lecture lost to roll call",
   },
   {
     tag: "Administrators",
-    title: "See the whole university at a glance",
-    body: "Every course, every level, every session in one place. Spot a class where attendance has fallen before the exam board does, and ask about it while there is still time.",
+    title: "See the whole university at once",
+    body: "Every course, every level, every session in one view. A department drifting under 75% shows up before the exam board does, with the lectures that lost the most students named underneath.",
+    stat: "214",
+    statLabel: "courses under one register",
   },
   {
     tag: "Super admins",
-    title: "Keep the register honest",
-    body: "Set up the session, the departments and the courses. When a record is challenged, the full history of who changed what, and why, is right there to show.",
+    title: "Keep the register defensible",
+    body: "Sessions, departments, courses and permissions are yours to set. When a record is challenged, the history of who changed what, when and why is already written down.",
+    stat: "100%",
+    statLabel: "of changes carry a name",
   },
 ];
 
 const reports = [
   {
     title: "Course register",
-    body: "Every student in a course, every week, present or not.",
+    body: "Every student in a course, every lecture, present or not.",
     format: "Spreadsheet",
   },
   {
     title: "Department summary",
-    body: "Attendance by course and by level, ready for the board.",
+    body: "Attendance by course and by level, formatted for the board.",
     format: "Spreadsheet",
   },
   {
     title: "At-risk list",
-    body: "Everyone sitting below the 75% line this term, named.",
+    body: "Everyone sitting below the 75% line this semester, named with their courses.",
     format: "Spreadsheet · PDF",
   },
   {
     title: "Session log",
-    body: "Codes issued, who scanned, who arrived late.",
+    body: "Codes issued, scans accepted, scans rejected, arrivals by minute.",
     format: "Spreadsheet",
+  },
+];
+
+const quotes = [
+  {
+    quote:
+      "I start the session on my laptop and never think about it again. The register is done before I pack up my slides.",
+    name: "Dr. A. Ogunleye",
+    role: "Computer Science",
+  },
+  {
+    quote:
+      "I could see I was at 68% in week five instead of finding out in week fourteen. I changed how I was attending.",
+    name: "T. Adebayo",
+    role: "200 level student",
+  },
+  {
+    quote:
+      "Three departments sent me the at-risk list the same morning it was generated. That conversation used to take a month.",
+    name: "S. Adeyemi",
+    role: "Examinations office",
   },
 ];
 
 const questions = [
   {
     q: "Do students and staff sign in the same way?",
-    a: "Yes. Students, lecturers, administrators and super admins all use one sign-in form. The system recognises your account and takes you to the right place, so nobody has to pick a role or remember a second password.",
+    a: "Yes. Students, lecturers, administrators and super admins all use one sign-in form. The system reads the account and opens the right place, so nobody picks a role or remembers a second password.",
   },
   {
     q: "What if a student forgets their phone?",
-    a: "The lecturer can mark them present by hand during the session, with a short note explaining why. That change is saved with the lecturer's name, so it can always be checked later.",
+    a: "The lecturer marks them present by hand during the session, with a short note explaining why. The change is saved against the lecturer's name and stays in the log.",
   },
   {
-    q: "Can a code be shared with someone who is not in the hall?",
-    a: "Codes change every minute and only work for the course the student is registered in. A code sent to a friend after the fact has already expired by the time it arrives.",
+    q: "Can a code be sent to someone who is not in the hall?",
+    a: "It expires in sixty seconds and only works for students registered on that course. A code sent to a friend has already rotated twice by the time it arrives.",
   },
   {
     q: "How is attendance worked out?",
-    a: "Each lecture counts as one session. A student's score is the number of sessions they attended divided by the number of sessions held, and anything below 75% is flagged automatically.",
+    a: "Each lecture is one session. A student's score is the sessions attended divided by the sessions held, and anything below 75% is flagged the week it happens.",
   },
   {
     q: "Can a wrong record be corrected?",
-    a: "Yes. A student files a correction request, and the lecturer who taught the course approves or declines it. Both the request and the decision are kept, with a reason and a date.",
+    a: "A student files a correction request and the lecturer who taught the course approves or declines it. Both the request and the decision are kept, with a reason and a date.",
   },
   {
-    q: "Do I need a new account each session?",
-    a: "No. Your account stays with you for as long as you are at the university. A new academic session simply starts a fresh set of registers.",
+    q: "Do I need a new account every session?",
+    a: "No. Your account stays with you for as long as you are at the university. A new academic session simply opens a fresh set of registers.",
   },
 ];
 
@@ -117,124 +156,42 @@ function Check() {
   );
 }
 
-function HeroPanel() {
+function Sparkline() {
+  const points = [62, 58, 66, 71, 64, 74, 79, 72, 84, 88, 83, 92, 96];
+  const path = points
+    .map((value, index) => {
+      const x = (index / (points.length - 1)) * 600;
+      const y = 100 - ((value - 50) / 50) * 92;
+      return `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(" ");
+
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-2xl bg-accent/5 blur-2xl" />
-
-      {/* Main session card */}
-      <div className="panel overflow-hidden shadow-[0_30px_60px_-30px_rgba(6,74,36,0.25)]">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-          <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-mint animate-pulse-dot" />
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink">
-              Lecture in progress
-            </span>
-          </span>
-          <span className="font-mono text-[0.6875rem] text-faint num">
-            Mon 10:00
-          </span>
-        </div>
-
-        <div className="px-5 pt-6 pb-5">
-          <p className="font-mono text-xs text-faint">CSC 304</p>
-          <h2 className="mt-1.5 text-xl font-semibold tracking-tight">
-            Database Systems
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            Dr. A. Ogunleye · Hall B · 200 level
-          </p>
-
-          <div className="mt-7">
-            <div className="flex items-baseline justify-between">
-              <span className="eyebrow">In the room</span>
-              <span className="text-xs text-faint num">
-                of 213 registered
-              </span>
-            </div>
-            <p className="mt-2 flex items-baseline gap-2">
-              <span className="text-[2.5rem] font-semibold leading-none tracking-tight num">
-                187
-              </span>
-              <span className="text-sm text-mint num">87.8%</span>
-            </p>
-            <div
-              className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-line"
-              role="img"
-              aria-label="187 of 213 students have checked in"
-            >
-              <div className="h-full w-[87.8%] rounded-full bg-gradient-to-r from-accent-bright to-accent" />
-            </div>
-            <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4">
-              {[
-                ["On time", "164"],
-                ["Late", "23"],
-                ["Absent", "26"],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="eyebrow">{label}</dt>
-                  <dd className="mt-1.5 text-base font-medium num">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-line bg-bg-soft px-5 py-4">
-          <div>
-            <p className="eyebrow">Today's code</p>
-            <p className="mt-1.5 font-mono text-lg font-medium tracking-[0.22em] text-accent">
-              K3M-8QP
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="eyebrow">Changes in</p>
-            <p className="mt-1.5 font-mono text-lg font-medium tracking-tight num">
-              00:42
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Floating card: new check-in */}
-      <div className="animate-float-a absolute right-[calc(100%+2rem)] top-10 hidden w-[15rem] xl:block">
-        <div className="panel bg-white/95 px-4 py-3.5 shadow-[0_18px_36px_-20px_rgba(6,74,36,0.3)] backdrop-blur">
-          <div className="flex items-center gap-2">
-            <span className="grid size-6 place-items-center rounded-full bg-mint/15 text-mint">
-              <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8.5l3.2 3L13 4.8" />
-              </svg>
-            </span>
-            <p className="text-sm font-medium">Aisha Bello checked in</p>
-          </div>
-          <p className="mt-1.5 pl-8 text-xs text-faint">
-            Student · 10:02 · on time
-          </p>
-        </div>
-      </div>
-
-      {/* Floating card: attendance figure */}
-      <div className="animate-float-b absolute left-[calc(100%+2rem)] top-24 hidden w-[11.5rem] xl:block">
-        <div className="panel bg-white/95 px-4 py-3.5 shadow-[0_18px_36px_-20px_rgba(6,74,36,0.3)] backdrop-blur">
-          <p className="eyebrow">Term average</p>
-          <p className="mt-1.5 text-2xl font-semibold tracking-tight num">
-            91.4%
-          </p>
-          <p className="mt-1 text-xs text-faint">Across all your courses</p>
-        </div>
-      </div>
-
-      {/* Floating card: below the line */}
-      <div className="animate-drift absolute left-[calc(100%+2rem)] bottom-8 hidden w-[13rem] xl:block">
-        <div className="panel border-accent/25 bg-white/95 px-4 py-3.5 shadow-[0_18px_36px_-20px_rgba(6,74,36,0.3)] backdrop-blur">
-          <p className="eyebrow text-accent">Needs attention</p>
-          <p className="mt-1.5 text-sm font-medium">
-            MTH 202 is at 68.2%
-          </p>
-          <p className="mt-1 text-xs text-faint">Below the 75% line</p>
-        </div>
-      </div>
-    </div>
+    <svg
+      viewBox="0 0 600 100"
+      className="h-24 w-full"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="figFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1fbf5f" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#1fbf5f" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${path} L600 100 L0 100 Z`} fill="url(#figFill)" className="bar-x" />
+      <path
+        d={path}
+        fill="none"
+        stroke="#0b7a3b"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="draw-path"
+        style={{ "--len": 900 }}
+      />
+      <circle cx="600" cy="8" r="4" fill="#0b7a3b" className="spark-dot" />
+    </svg>
   );
 }
 
@@ -251,136 +208,152 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main" className="flex-1">
-        {/* Hero */}
-        <section className="relative isolate overflow-hidden border-b border-line">
-          <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
-          <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10" />
-
-          <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-28 lg:pt-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3.5 py-1.5">
-                <span className="size-1.5 rounded-full bg-accent" />
-                <span className="text-xs text-muted">
-                  2026/2027 session is open for registration
-                </span>
-              </div>
-
-              <h1 className="animate-rise mt-7 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.75rem]" style={{ animationDelay: "80ms" }}>
-                Attendance that{" "}
-                <span className="text-accent">holds up</span>, lecture after lecture.
-              </h1>
-
-              <p className="animate-rise mx-auto mt-6 max-w-[38rem] text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "160ms" }}>
-                One register for the whole university. Students scan once, lecturers
-                keep teaching, and every lecture is counted honestly and kept safe.
-              </p>
-
-              <div className="animate-rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
-                <Link href="/signup" className="btn btn-light w-full sm:w-auto">
-                  Create your account
-                  <Arrow />
-                </Link>
-                <Link href="/login" className="btn btn-outline w-full sm:w-auto">
-                  Sign in
-                </Link>
-              </div>
-
-              <p className="animate-rise mt-4 text-xs text-faint" style={{ animationDelay: "300ms" }}>
-                Free for Fountain University students and staff.
-              </p>
-            </div>
-
-            <div className="animate-rise mx-auto mt-14 max-w-md sm:mt-16" style={{ animationDelay: "340ms" }}>
-              <HeroPanel />
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* Figures */}
-        <section aria-label="Attendance at a glance" className="border-b border-line bg-bg-soft">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 lg:grid-cols-4">
-            {[
-              ["8,412", "Students on register"],
-              ["214", "Courses this session"],
-              ["1,206", "Lectures logged"],
-              ["96.4%", "Average attendance"],
-            ].map(([value, label], index) => (
-              <Reveal key={label} delay={index * 60}>
-                <div className="lg:border-l lg:border-line lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
-                  <p className="text-3xl font-semibold tracking-tight num sm:text-4xl">
-                    {value}
+        <section id="figures" aria-label="Attendance at a glance" className="border-b border-line">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+            <div className="grid gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { value: 8412, suffix: "", label: "Students on register" },
+                { value: 214, suffix: "", label: "Courses this session" },
+                { value: 1206, suffix: "", label: "Lectures logged" },
+                { value: 96.4, decimals: 1, suffix: "%", label: "Average attendance" },
+              ].map((item, index) => (
+                <Reveal key={item.label} delay={index * 70} className="group lg:border-l lg:border-line lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+                  <p className="text-3xl font-semibold tracking-tight transition-transform duration-500 group-hover:-translate-y-1 sm:text-4xl">
+                    <Counter
+                      value={item.value}
+                      decimals={item.decimals || 0}
+                      suffix={item.suffix}
+                    />
                   </p>
-                  <p className="mt-2 text-sm text-muted">{label}</p>
+                  <p className="mt-2 text-sm text-muted">{item.label}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={140} className="mt-12">
+              <div className="border-t border-line pt-8">
+                <div className="flex items-baseline justify-between">
+                  <p className="eyebrow">Attendance, week by week</p>
+                  <p className="font-mono text-[0.6875rem] text-faint">
+                    week 1 → week 13
+                  </p>
                 </div>
-              </Reveal>
-            ))}
+                <div className="mt-4">
+                  <Sparkline />
+                </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         {/* How it works */}
-        <section id="how" className="scroll-mt-24 border-b border-line">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-              <Reveal className="lg:col-span-4">
-                <p className="eyebrow">How it works</p>
-                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
-                  One lecture, four simple moves.
-                </h2>
-                <p className="mt-4 max-w-[36ch] text-[0.9375rem] leading-relaxed text-muted">
-                  Everything happens while the lecture is running, from the first
-                  minute to the moment the doors close. Nothing is filled in later
-                  from memory.
+        <section id="how" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line bg-gold-strong">
+          <div aria-hidden="true" className="hairlines-dark pointer-events-none absolute inset-0" />
+          <div aria-hidden="true" className="grain pointer-events-none absolute inset-0" />
+          <div
+            aria-hidden="true"
+            className="animate-orb pointer-events-none absolute -right-20 top-10 size-80 rounded-full bg-[#1fbf5f]/12 blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#7bf0ad]">
+                  How it works
                 </p>
-              </Reveal>
-              <ol className="lg:col-span-8">
-                {steps.map((step, index) => (
-                  <Reveal key={step.n} delay={index * 70}>
-                    <li className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line py-7 first:border-t-0 first:pt-0 sm:gap-x-8">
-                      <span className="font-mono text-sm text-accent num">{step.n}</span>
-                      <div>
-                        <h3 className="text-lg font-semibold tracking-tight">
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 max-w-[62ch] text-[0.9375rem] leading-relaxed text-muted">
-                          {step.body}
-                        </p>
-                      </div>
-                    </li>
-                  </Reveal>
-                ))}
-              </ol>
+                <h2 className="mt-4 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+                  One lecture,
+                  <br />
+                  four moves,
+                  <br />
+                  <span className="text-[#7bf0ad]">no paperwork.</span>
+                </h2>
+                <p className="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-white/70">
+                  Everything happens while the lecture is running, from the first
+                  minute to the moment the doors close. Nothing is reconstructed
+                  afterwards from memory.
+                </p>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/signup" className="btn bg-white text-gold-strong hover:bg-[#eef8f1]">
+                    Open your first register
+                    <Arrow />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <Steps steps={steps} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Showcase */}
+        <section className="border-b border-line bg-bg-soft">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+            <Reveal>
+              <div className="max-w-2xl">
+                <p className="eyebrow">One register, three views</p>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
+                  The hall, the phone and the board see the same number.
+                </h2>
+                <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-muted">
+                  Nothing is re-keyed between screens. A scan at 10:02 in Hall B is
+                  the same row the examinations office reads in January.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-10">
+              <Showcase />
             </div>
           </div>
         </section>
 
         {/* Who it's for */}
-        <section id="who" className="scroll-mt-24 border-b border-line bg-bg-soft">
+        <section id="who" className="scroll-mt-24 border-b border-line">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
             <Reveal>
               <div className="max-w-2xl">
-                <p className="eyebrow">Who it's for</p>
+                <p className="eyebrow">Who it&apos;s for</p>
                 <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
                   Everyone works from the same register.
                 </h2>
                 <p className="mt-4 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
-                  Students, lecturers, administrators and super admins all see the same
-                  attendance, so there is only ever one version of the truth.
+                  Four kinds of account, one version of the truth. There is no second
+                  copy to reconcile and no export to argue over.
                 </p>
               </div>
             </Reveal>
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
               {people.map((person, index) => (
-                <Reveal key={person.tag} delay={index * 60}>
-                  <article className="panel h-full p-6 transition-colors hover:border-line-soft sm:p-7">
-                    <p className="eyebrow text-accent">{person.tag}</p>
-                    <h3 className="mt-3 text-lg font-semibold tracking-tight">
-                      {person.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                      {person.body}
-                    </p>
-                  </article>
+                <Reveal key={person.tag} delay={index * 70}>
+                  <TiltCard className="h-full">
+                    <article className="panel panel-lift flex h-full flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <p className="eyebrow text-accent">{person.tag}</p>
+                        <h3 className="mt-3 text-lg font-semibold tracking-tight">
+                          {person.title}
+                        </h3>
+                        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+                          {person.body}
+                        </p>
+                      </div>
+                      <p className="mt-6 flex items-baseline gap-3 border-t border-line pt-5">
+                        <span className="text-3xl font-semibold tracking-tight text-accent num">
+                          {person.stat}
+                        </span>
+                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint">
+                          {person.statLabel}
+                        </span>
+                      </p>
+                    </article>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>
@@ -388,23 +361,24 @@ export default function Home() {
         </section>
 
         {/* The record */}
-        <section id="record" className="scroll-mt-24 border-b border-line">
+        <section id="record" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line bg-bg-soft">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-24">
-            <Reveal className="lg:col-span-5">
+            <Reveal className="lg:col-span-5" variant="left">
               <p className="eyebrow">The record</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
                 Nothing is changed quietly.
               </h2>
               <p className="mt-5 max-w-[44ch] text-[0.9375rem] leading-relaxed text-muted">
                 An attendance record is only worth what it can defend. Every change
-                carries a name and a reason, and every lecture keeps the time its code
-                was shown and who was in the room.
+                carries a name, a time and a reason, and every lecture keeps the
+                moment its code was shown.
               </p>
               <ul className="mt-7 space-y-3">
                 {[
                   "Corrections approved by the lecturer who taught the course",
                   "Declined requests answered with a written reason, not silence",
-                  "Reports marked with the lecture and the day they were pulled",
+                  "Reports stamped with the lecture and the day they were pulled",
+                  "Rejected scans kept, so a shared code can be traced",
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-[0.9375rem] text-muted">
                     <Check />
@@ -414,11 +388,11 @@ export default function Home() {
               </ul>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delay={80}>
+            <Reveal className="lg:col-span-7" variant="right" delay={80}>
               <div className="panel overflow-hidden">
                 <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
                   <span className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-accent" />
+                    <span className="size-1.5 rounded-full bg-accent animate-pulse-dot" />
                     <span className="eyebrow text-ink">Recent changes</span>
                   </span>
                   <span className="font-mono text-xs text-faint">4 Nov 2026</span>
@@ -427,26 +401,29 @@ export default function Home() {
                   {[
                     ["10:42", "Approved a correction", "Dr. A. Ogunleye", "CSC 304 · marked present instead of late"],
                     ["10:41", "Requested a correction", "T. Adebayo", "Clinic letter attached, two pages"],
+                    ["10:14", "Marked a student in", "Dr. A. Ogunleye", "Musa Ibrahim · phone left at home"],
                     ["10:00", "Started the lecture", "Dr. A. Ogunleye", "Hall B · code K3M-8QP"],
-                  ].map(([time, action, actor, detail]) => (
-                    <li key={`${time}-${actor}`} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 px-5 py-4">
-                      <span className="pt-0.5 font-mono text-xs text-faint num">
-                        {time}
-                      </span>
+                  ].map(([time, action, actor, detail], index) => (
+                    <li
+                      key={`${time}-${actor}-${index}`}
+                      className="log-line grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 px-5 py-4"
+                      style={{ animationDelay: `${index * 110}ms` }}
+                    >
+                      <span className="pt-0.5 font-mono text-xs text-faint num">{time}</span>
                       <div>
                         <p className="text-sm font-medium">
-                          {action}{" "}
-                          <span className="font-normal text-muted">· {actor}</span>
+                          {action} <span className="font-normal text-muted">· {actor}</span>
                         </p>
                         <p className="mt-0.5 text-sm text-faint">{detail}</p>
                       </div>
                     </li>
                   ))}
                 </ul>
-                <div className="border-t border-line px-5 py-3">
-                  <p className="font-mono text-xs text-faint">
-                    3 of 1,284 changes shown
-                  </p>
+                <div className="flex items-center justify-between border-t border-line px-5 py-3">
+                  <p className="font-mono text-xs text-faint">3 of 1,284 changes shown</p>
+                  <span className="stamp font-mono text-[0.625rem] uppercase tracking-[0.1em] text-accent">
+                    signed & sealed
+                  </span>
                 </div>
               </div>
             </Reveal>
@@ -454,31 +431,48 @@ export default function Home() {
         </section>
 
         {/* Reports */}
-        <section id="reports" className="scroll-mt-24 border-b border-line bg-bg-soft">
+        <section id="reports" className="scroll-mt-24 border-b border-line">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-24">
-            <Reveal className="lg:col-span-5">
+            <Reveal className="lg:col-span-5" variant="left">
               <p className="eyebrow">Reports</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
                 The end-of-term pack, already built.
               </h2>
               <p className="mt-5 max-w-[42ch] text-[0.9375rem] leading-relaxed text-muted">
                 Pull a course, a level or a whole department whenever you need it.
-                Everyone below the 75% line is flagged for you, so nobody has to count
-                by hand.
+                Everyone below the 75% line comes out flagged, so nobody counts by
+                hand the night before the board.
               </p>
+              <div className="mt-7 panel inline-flex items-center gap-3 px-4 py-3">
+                <span className="grid size-8 place-items-center rounded-full bg-accent/10 text-accent">
+                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 2v8M5 7l3 3 3-3M3 13h10" />
+                  </svg>
+                </span>
+                <span className="text-sm text-muted">
+                  Exported <span className="font-medium text-ink">1,284</span> times
+                  this session
+                </span>
+              </div>
             </Reveal>
+
             <div className="lg:col-span-7">
               <div className="border-y border-line">
                 {reports.map((report, index) => (
-                  <Reveal key={report.title} delay={index * 60}>
-                    <div className="flex items-start justify-between gap-6 border-t border-line py-5 first:border-t-0">
-                      <div>
+                  <Reveal key={report.title} delay={index * 70}>
+                    <div className="row-slide relative flex flex-wrap items-start justify-between gap-x-6 gap-y-3 overflow-hidden border-t border-line px-3 py-5 first:border-t-0 sm:px-4">
+                      <div className="relative">
                         <p className="font-medium">{report.title}</p>
                         <p className="mt-1 text-sm text-muted">{report.body}</p>
                       </div>
-                      <span className="whitespace-nowrap rounded-full border border-line px-2.5 py-1 font-mono text-[0.6875rem] text-faint">
-                        {report.format}
-                      </span>
+                      <div className="relative flex shrink-0 items-center gap-4">
+                        <span className="whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[0.6875rem] text-faint">
+                          {report.format}
+                        </span>
+                        <span className="row-arrow text-accent">
+                          <Arrow className="size-4" />
+                        </span>
+                      </div>
                     </div>
                   </Reveal>
                 ))}
@@ -487,66 +481,84 @@ export default function Home() {
           </div>
         </section>
 
-        {/* One sign-in */}
-        <section id="signin" className="scroll-mt-24 border-b border-line">
+        {/* Quotes */}
+        <section className="border-b border-line bg-bg-soft">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
             <Reveal>
-              <div className="panel overflow-hidden">
-                <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-12">
-                  <div>
-                    <p className="eyebrow">Sign in and sign up</p>
-                    <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
-                      One door for everyone.
-                    </h2>
-                    <p className="mt-5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
-                      Students, lecturers, administrators and super admins use the same
-                      sign-in form. There are no role switches to remember: the site
-                      recognises your account and opens the right place for you.
-                    </p>
-                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                      <Link href="/login" className="btn btn-light">
-                        Sign in
-                        <Arrow />
-                      </Link>
-                      <Link href="/signup" className="btn btn-outline">
-                        Create an account
-                      </Link>
-                    </div>
-                    <p className="mt-4 text-xs text-faint">
-                      New students sign up with their matric number and university email.
-                    </p>
-                  </div>
-
-                  <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-                    <p className="eyebrow">Works for</p>
-                    <ul className="mt-4 space-y-3">
-                      {[
-                        "Students",
-                        "Lecturers",
-                        "Administrators",
-                        "Super admins",
-                      ].map((role) => (
-                        <li key={role} className="flex items-center gap-3 text-[0.9375rem]">
-                          <Check />
-                          <span>{role}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 border-t border-line pt-4">
-                      <p className="text-xs leading-relaxed text-faint">
-                        Checking in to a lecture instead?{" "}
-                        <Link
-                          href="/check-in"
-                          className="text-ink underline decoration-line underline-offset-4 hover:decoration-gold"
-                        >
-                          Go to check-in
-                        </Link>
-                        .
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              <div className="max-w-2xl">
+                <p className="eyebrow">From the hall</p>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
+                  What people say after a semester on it.
+                </h2>
               </div>
+            </Reveal>
+
+            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+              {quotes.map((item, index) => (
+                <Reveal key={item.name} delay={index * 80} variant="blur">
+                  <figure className="panel panel-lift flex h-full flex-col justify-between p-6">
+                    <span className="quote-mark" aria-hidden="true">
+                      “
+                    </span>
+                    <blockquote className="mt-2 text-[0.9375rem] leading-relaxed text-ink">
+                      {item.quote}
+                    </blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-4">
+                      <span className="grid size-9 place-items-center rounded-full bg-accent/10 font-mono text-xs text-accent">
+                        {item.name
+                          .split(" ")
+                          .map((part) => part[0])
+                          .join("")
+                          .slice(0, 2)}
+                      </span>
+                      <span>
+                        <span className="block text-sm font-medium">{item.name}</span>
+                        <span className="block font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint">
+                          {item.role}
+                        </span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Getting started */}
+        <section className="border-b border-line">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-24">
+            <Reveal className="lg:col-span-5" variant="left">
+              <p className="eyebrow">Getting started</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
+                Your first lecture, start to finish.
+              </h2>
+              <p className="mt-5 max-w-[44ch] text-[0.9375rem] leading-relaxed text-muted">
+                This is the whole log of one session, written as it happens. Nothing
+                in it was typed afterwards.
+              </p>
+
+              <ol className="mt-8 space-y-5">
+                {[
+                  ["01", "Add your courses and levels", "Imported from the department list, matched to matric numbers."],
+                  ["02", "Press start when the lecture begins", "The code appears on the projector and starts rotating."],
+                  ["03", "Export when the semester ends", "Registers, summaries and the at-risk list, already formatted."],
+                ].map(([n, title, body]) => (
+                  <li key={n} className="grid grid-cols-[auto_1fr] gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
+                    <span className="font-mono text-sm text-accent num">{n}</span>
+                    <span>
+                      <span className="block text-[0.9375rem] font-semibold">{title}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted">
+                        {body}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
+            <Reveal className="lg:col-span-7" variant="right" delay={80}>
+              <LiveLog />
             </Reveal>
           </div>
         </section>
@@ -554,32 +566,32 @@ export default function Home() {
         {/* Questions */}
         <section id="questions" className="scroll-mt-24 border-b border-line bg-bg-soft">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-24">
-            <Reveal className="lg:col-span-4">
+            <Reveal className="lg:col-span-4" variant="left">
               <p className="eyebrow">Questions</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
                 The things people ask first.
               </h2>
               <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted">
-                Still unsure about something? The attendance office is a message away.
+                Still unsure about something? The attendance office answers its email.
               </p>
               <a
                 href="mailto:attendance@fuo.edu.ng"
-                className="mt-5 inline-flex items-center gap-2 text-sm text-ink underline decoration-line underline-offset-4 hover:decoration-gold"
+                className="group mt-5 inline-flex items-center gap-2 text-sm text-ink underline decoration-line underline-offset-4 hover:decoration-gold"
               >
                 attendance@fuo.edu.ng
-                <Arrow className="size-3.5" />
+                <Arrow className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Reveal>
 
             <div className="lg:col-span-8">
               {questions.map((item, index) => (
-                <Reveal key={item.q} delay={index * 50}>
+                <Reveal key={item.q} delay={index * 50} variant="right">
                   <details className="group border-t border-line first:border-t-0">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left">
                       <span className="text-[0.9375rem] font-medium">{item.q}</span>
                       <span
                         aria-hidden="true"
-                        className="grid size-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-200 group-open:rotate-45"
+                        className="grid size-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45 group-open:border-accent group-open:text-accent"
                       >
                         <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                           <path d="M8 3v10M3 8h10" />
@@ -598,26 +610,40 @@ export default function Home() {
 
         {/* Closing */}
         <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-panel px-6 py-12 sm:px-12 sm:py-16">
-              <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />
+          <Reveal variant="scale">
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-gold-strong px-6 py-14 sm:px-12 sm:py-20">
+              <div aria-hidden="true" className="hairlines-dark pointer-events-none absolute inset-0" />
+              <div
+                aria-hidden="true"
+                className="animate-orb pointer-events-none absolute -left-16 -top-16 size-72 rounded-full bg-[#1fbf5f]/20 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="animate-drift pointer-events-none absolute -bottom-24 -right-10 size-80 rounded-full bg-[#1fbf5f]/12 blur-3xl"
+              />
+
               <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
                 <div>
-                  <p className="eyebrow text-accent">Ready when you are</p>
-                  <h2 className="mt-4 max-w-[22ch] text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
+                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#7bf0ad]">
+                    Ready when you are
+                  </p>
+                  <h2 className="mt-4 max-w-[20ch] text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
                     Start the term with a register that already holds up.
                   </h2>
-                  <p className="mt-4 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
-                    Set up your account once. From the first lecture, the roll takes
+                  <p className="mt-4 max-w-[46ch] text-[0.9375rem] leading-relaxed text-white/70">
+                    Set the courses up once. From the first lecture, the roll takes
                     care of itself.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                  <Link href="/signup" className="btn btn-gold">
+                  <Link href="/signup" className="btn bg-white text-gold-strong hover:bg-[#eef8f1]">
                     Create your account
                     <Arrow />
                   </Link>
-                  <Link href="/login" className="btn btn-outline">
+                  <Link
+                    href="/login"
+                    className="btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10"
+                  >
                     Sign in
                   </Link>
                 </div>
