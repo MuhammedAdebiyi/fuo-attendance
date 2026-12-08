@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Arrow from "./Arrow";
+import { api, roleHome } from "@/lib/api";
 
 const inputBase =
   "field";
@@ -17,10 +19,12 @@ function ErrorText({ children }) {
 }
 
 export function LoginForm() {
+  const router = useRouter();
   const [values, setValues] = useState({ id: "", password: "" });
   const [errors, setErrors] = useState({});
   const [show, setShow] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   function update(key) {
     return (event) => {
@@ -30,7 +34,7 @@ export function LoginForm() {
     };
   }
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     const next = {};
     if (!values.id.trim()) next.id = "Enter your email or matric number.";
@@ -38,10 +42,21 @@ export function LoginForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setNotice({
-      kind: "info",
-      text: "Sign-in is not connected in this build yet. Your details were not sent anywhere.",
-    });
+    setBusy(true);
+    setNotice(null);
+    try {
+      const data = await api("/auth/login", {
+        method: "POST",
+        body: { identifier: values.id.trim(), password: values.password },
+      });
+      router.push(roleHome(data.user.role));
+      router.refresh();
+    } catch (err) {
+      if (err.fields && Object.keys(err.fields).length) setErrors(err.fields);
+      else setNotice({ kind: "error", text: err.message });
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -123,14 +138,18 @@ export function LoginForm() {
       {notice && (
         <div
           role="status"
-          className="mt-6 rounded-xl border-2 border-[#171717] bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover shadow-[4px_5px_0_#171717]"
+          className={`mt-6 rounded-xl border-2 border-[#171717] px-4 py-3 text-sm leading-relaxed shadow-[4px_5px_0_#171717] ${
+            notice.kind === "error"
+              ? "bg-[#fdeaea] text-[#b42318]"
+              : "bg-accent-soft text-accent-hover"
+          }`}
         >
           {notice.text}
         </div>
       )}
 
-      <button type="submit" className="btn btn-light mt-6 w-full">
-        Sign in
+      <button type="submit" disabled={busy} className="btn btn-light mt-6 w-full">
+        {busy ? "Signing in…" : "Sign in"}
         <Arrow />
       </button>
 
@@ -167,6 +186,7 @@ const departments = [
 ];
 
 export function SignupForm() {
+  const router = useRouter();
   const [values, setValues] = useState({
     name: "",
     email: "",
@@ -174,9 +194,11 @@ export function SignupForm() {
     department: "",
     password: "",
   });
+  const [role, setRole] = useState("student");
   const [errors, setErrors] = useState({});
   const [show, setShow] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   function update(key) {
     return (event) => {
@@ -186,13 +208,13 @@ export function SignupForm() {
     };
   }
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     const next = {};
     if (values.name.trim().length < 3) next.name = "Enter your full name as it appears on your record.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
       next.email = "Enter a valid email address.";
-    if (!/^[A-Za-z0-9/]{6,}$/.test(values.matric.trim()))
+    if (role === "student" && !/^[A-Za-z0-9/]{6,}$/.test(values.matric.trim()))
       next.matric = "Enter your matric number, for example FUO/22/1234.";
     if (!values.department) next.department = "Choose your department.";
     if (values.password.length < 8)
@@ -200,10 +222,26 @@ export function SignupForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setNotice({
-      kind: "info",
-      text: "Account creation is not connected in this build yet. Your details were not sent anywhere.",
-    });
+    setBusy(true);
+    setNotice(null);
+    try {
+      const body = {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+        role,
+        department: values.department,
+      };
+      if (role === "student") body.matric = values.matric.trim();
+      const data = await api("/auth/signup", { method: "POST", body });
+      router.push(roleHome(data.user.role));
+      router.refresh();
+    } catch (err) {
+      if (err.fields && Object.keys(err.fields).length) setErrors(err.fields);
+      else setNotice({ kind: "error", text: err.message });
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -216,6 +254,31 @@ export function SignupForm() {
         university email or any personal email you actually check.
         Administrators are set up by the attendance office.
       </p>
+
+      <div className="mt-6">
+        <p className="mb-2 text-sm font-bold">Signing up as</p>
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { value: "student", label: "Student" },
+            { value: "lecturer", label: "Lecturer" },
+          ].map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => setRole(option.value)}
+              aria-pressed={role === option.value}
+              className={`rounded-full border-2 border-[#171717] px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-all duration-150 ${
+                role === option.value
+                  ? "bg-accent text-white shadow-[3px_4px_0_#171717]"
+                  : "bg-white text-muted hover:text-ink"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <ErrorText>{errors.role}</ErrorText>
+      </div>
 
       <div className="mt-8 space-y-5">
         <div>
@@ -252,22 +315,24 @@ export function SignupForm() {
           <ErrorText>{errors.email}</ErrorText>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="signup-matric" className="mb-2 block text-sm font-bold">
-              Matric number
-            </label>
-            <input
-              id="signup-matric"
-              type="text"
-              placeholder="FUO/22/1234"
-              className={inputBase}
-              value={values.matric}
-              onChange={update("matric")}
-              aria-invalid={Boolean(errors.matric)}
-            />
-            <ErrorText>{errors.matric}</ErrorText>
-          </div>
+        <div className={`grid gap-5 ${role === "student" ? "sm:grid-cols-2" : ""}`}>
+          {role === "student" && (
+            <div>
+              <label htmlFor="signup-matric" className="mb-2 block text-sm font-bold">
+                Matric number
+              </label>
+              <input
+                id="signup-matric"
+                type="text"
+                placeholder="FUO/22/1234"
+                className={inputBase}
+                value={values.matric}
+                onChange={update("matric")}
+                aria-invalid={Boolean(errors.matric)}
+              />
+              <ErrorText>{errors.matric}</ErrorText>
+            </div>
+          )}
           <div>
             <label htmlFor="signup-dept" className="mb-2 block text-sm font-bold">
               Department
@@ -325,14 +390,18 @@ export function SignupForm() {
       {notice && (
         <div
           role="status"
-          className="mt-6 rounded-xl border-2 border-[#171717] bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover shadow-[4px_5px_0_#171717]"
+          className={`mt-6 rounded-xl border-2 border-[#171717] px-4 py-3 text-sm leading-relaxed shadow-[4px_5px_0_#171717] ${
+            notice.kind === "error"
+              ? "bg-[#fdeaea] text-[#b42318]"
+              : "bg-accent-soft text-accent-hover"
+          }`}
         >
           {notice.text}
         </div>
       )}
 
-      <button type="submit" className="btn btn-light mt-6 w-full">
-        Create account
+      <button type="submit" disabled={busy} className="btn btn-light mt-6 w-full">
+        {busy ? "Creating your account…" : "Create account"}
         <Arrow />
       </button>
 

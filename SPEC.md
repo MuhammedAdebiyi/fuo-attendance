@@ -36,9 +36,10 @@ This is the sequence the whole product hangs on:
 
 1. **Lecturer signs in** → lands on the lecturer dashboard.
 2. **Lecturer creates a class** in the dashboard (course, level, hall, etc.).
-3. **Lecturer uploads a file** (spreadsheet: student names + matric numbers) into the class.
+3. **Lecturer uploads a file** (spreadsheet: **student names + matric numbers only**) into the class.
    → The system now has the **official roster** of students who *should* be enrolled in and attending that class. This roster is the source of truth for eligibility (Layer 4 below).
-   → Parsing via `exceljs` (already a dependency) — `.xlsx`/`.csv`.
+   → **Join key = matric number.** At scan time the logged-in student's matric is compared against this roster; the name column is for human checking only. Matric is normalized (trimmed, uppercased) on both upload and signup so `fuo/22/1234` and `FUO/22/1234` match. Students without accounts yet can still be on the roster — they match as soon as they register with that matric.
+   → Parsing via `exceljs` (already a dependency) — `.xlsx`/`.csv`. Duplicate matric rows are deduped with a warning; rows that don't match an existing account are kept anyway (roster is independent of accounts).
 4. **Inside the class**, the lecturer sees a **"Start attendance"** button.
 5. Lecturer enters the **attendance label**, e.g. `"Week 1 attendance"`.
    → **The date is filled in automatically by the system** (never typed).
@@ -133,14 +134,15 @@ A determined student can fake browser GPS (mock location, dev tools). Web-only m
 - `POST/GET /api/auth/{signup,login,logout,me}` — **smoke-tested green** (health, validation, CSRF 403, auth 401, DB-down 503)
 - `seed.js` — 18 departments + 7 demo users (password `password123`)
 
-### Phase 1 — Auth end-to-end ← **START HERE / in progress**
-- [x] Server auth endpoints (above)
+### Phase 1 — Auth end-to-end ← **in progress**
+- [x] Server auth endpoints (above) — smoke-tested: health, field validation, CSRF 403, auth 401, DB-down 503
+- [x] Client: `lib/api.js` fetch wrapper + Next rewrite `/api/* → :4000` (proxy verified: validation + errors flow through)
+- [x] Real signup/login forms wired (busy states, field-error mapping, error notices) + Student/Lecturer signup toggle (matric field only for students)
+- [x] Dashboard shells for all four roles (glass header, /me session check, role guard, sign out) at `/student` `/lecturer` `/admin` `/superadmin`
+- [x] Lint + build green (8 routes)
 - [ ] **Blocked: Atlas SRV string pasted into `server/.env`**
 - [ ] `npm run seed` → demo accounts in DB
-- [ ] Client: `lib/api.js` fetch wrapper + Next rewrite to API
-- [ ] Wire the real signup/login forms (replace the "not connected" notice), role-based redirect
-- [ ] Dashboard shells for all four roles (route dirs exist, empty)
-- [ ] Verify end-to-end in the browser, lint + build, commit
+- [ ] Verify full login → dashboard flow in the browser (needs DB)
 
 ### Phase 2 — Lecturer classes + roster upload
 - Hall model with coordinates, Class CRUD in lecturer dashboard
