@@ -88,11 +88,7 @@ export default function SiteHeader() {
       </div>
 
       <header
-        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-          scrolled
-            ? "border-line bg-white/92 shadow-[0_10px_30px_-24px_rgba(6,74,36,0.6)] backdrop-blur-md"
-            : "border-transparent bg-white/70 backdrop-blur-sm"
-        }`}
+        className={`glass-bar sticky top-0 z-40 ${scrolled ? "is-stuck" : ""}`}
       >
         <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link href="/" aria-label="FUO Attendance home" className="shrink-0">
@@ -104,14 +100,16 @@ export default function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1.5 xl:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active === item.id ? "true" : undefined}
-                className={`nav-link text-[0.8125rem] transition-colors ${
-                  active === item.id ? "text-ink" : "text-muted hover:text-ink"
+                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold uppercase tracking-widest ring-1 transition-all duration-200 ${
+                  active === item.id
+                    ? "bg-white/85 text-accent shadow-[0_4px_14px_-8px_rgba(23,23,23,0.5)] ring-black/10"
+                    : "text-muted ring-transparent hover:bg-white/55 hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -119,16 +117,16 @@ export default function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <Link
               href="/login"
-              className="hidden h-10 items-center px-3 text-[0.8125rem] text-muted transition-colors hover:text-ink sm:inline-flex"
+              className="btn hidden h-9 items-center bg-white px-4 text-xs sm:inline-flex"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="btn inline-flex h-10 items-center gap-2 rounded-[10px] bg-accent px-4 text-[0.8125rem] font-medium text-white hover:bg-accent-hover"
+              className="btn inline-flex h-9 items-center gap-2 bg-accent px-4 text-xs text-white hover:bg-accent-hover"
             >
               Create account
               <Arrow className="size-3.5" />
@@ -138,9 +136,9 @@ export default function SiteHeader() {
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
               aria-label="Toggle navigation"
-              className="grid size-10 place-items-center rounded-[10px] border border-line text-ink xl:hidden"
+              className="grid size-9 place-items-center rounded-full border-2 border-[#171717] bg-white text-ink transition-transform duration-200 hover:translate-y-0.5 xl:hidden"
             >
-              <svg viewBox="0 0 20 20" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <svg viewBox="0 0 20 20" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h9" />}
               </svg>
             </button>
@@ -154,7 +152,7 @@ export default function SiteHeader() {
         />
 
         <div
-          className={`overflow-hidden border-t border-line bg-white/95 backdrop-blur-md transition-[max-height,opacity] duration-400 xl:hidden ${
+          className={`glass-panel overflow-hidden border-t border-black/10 transition-[max-height,opacity] duration-400 xl:hidden ${
             open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
@@ -165,14 +163,19 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-bg-soft hover:text-ink"
+                    aria-current={active === item.id ? "true" : undefined}
+                    className={`block rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors ${
+                      active === item.id
+                        ? "bg-white text-accent ring-1 ring-black/10"
+                        : "text-muted hover:bg-white/60 hover:text-ink"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-3 flex gap-2 border-t border-line pt-4">
+            <div className="mt-3 flex gap-3 border-t border-black/10 pt-4">
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}

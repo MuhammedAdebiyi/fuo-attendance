@@ -4,7 +4,7 @@ import { SignupForm } from "@/components/AuthForm";
 export const metadata = {
   title: "Create your account — FUO Attendance",
   description:
-    "Create a student account for Fountain University lecture attendance.",
+    "Create a student or lecturer account for Fountain University lecture attendance.",
 };
 
 export default function SignupPage() {

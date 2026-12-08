@@ -3,10 +3,10 @@ export default function Mark({ compact = false, onDark = false }) {
     <span className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className={`rock grid size-9 place-items-center rounded-[10px] ${
+        className={`rock grid size-9 place-items-center rounded-lg border-2 ${
           onDark
-            ? "bg-white/10 text-white"
-            : "bg-accent text-white"
+            ? "border-white/25 bg-white/10 text-white"
+            : "border-[#171717] bg-accent text-white"
         }`}
       >
         <svg
@@ -25,7 +25,7 @@ export default function Mark({ compact = false, onDark = false }) {
       {!compact && (
         <span className="flex flex-col leading-none">
           <span
-            className={`text-[0.9375rem] font-semibold tracking-tight ${
+            className={`text-[0.9375rem] font-extrabold tracking-tight ${
               onDark ? "text-white" : "text-ink"
             }`}
           >

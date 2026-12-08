@@ -12,7 +12,7 @@ export default function AuthShell({ children, asideTitle, asideBody, points }) {
           </Link>
           <Link
             href="/"
-            className="text-[0.8125rem] text-muted transition-colors hover:text-ink"
+            className="text-xs font-bold uppercase tracking-widest text-muted transition-colors hover:text-ink"
           >
             Back to home
           </Link>
@@ -22,19 +22,21 @@ export default function AuthShell({ children, asideTitle, asideBody, points }) {
           <div className="w-full max-w-[26rem]">{children}</div>
         </div>
 
-        <p className="font-mono text-[0.6875rem] text-faint">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-faint">
           Fountain University · Attendance office
         </p>
       </div>
 
       {/* Aside */}
-      <aside className="relative hidden overflow-hidden bg-[#064a24] text-white lg:block">
+      <aside className="speckle relative hidden overflow-hidden bg-[#08190f] text-white lg:block">
         <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="grain pointer-events-none absolute inset-0" />
         <div className="relative flex h-full flex-col justify-between p-14">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-white/50">The register</p>
-            <h2 className="mt-4 max-w-[18ch] text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4ade80]">
+              The register
+            </p>
+            <h2 className="mt-4 max-w-[18ch] font-anton text-5xl uppercase leading-[1.02] tracking-tight text-white">
               {asideTitle}
             </h2>
             <p className="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-white/75">
@@ -45,7 +47,7 @@ export default function AuthShell({ children, asideTitle, asideBody, points }) {
           <ul className="space-y-4">
             {points.map((point) => (
               <li key={point} className="flex gap-3">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#1fbf5f]" />
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#bef264]" />
                 <span className="max-w-[40ch] text-sm leading-relaxed text-white/75">
                   {point}
                 </span>
@@ -53,8 +55,8 @@ export default function AuthShell({ children, asideTitle, asideBody, points }) {
             ))}
           </ul>
 
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-white/45">
-            2026/2027 session
+          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white/45">
+           
           </p>
         </div>
       </aside>

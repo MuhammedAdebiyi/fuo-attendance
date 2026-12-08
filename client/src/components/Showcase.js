@@ -172,7 +172,7 @@ function PhonePanel() {
       <div className="panel flex flex-col justify-between p-6">
         <div>
           <p className="eyebrow">Term average</p>
-          <p className="mt-3 text-5xl font-semibold tracking-tight num">91.4%</p>
+          <p className="mt-3 text-5xl font-extrabold tracking-tight num">91.4%</p>
           <p className="mt-2 text-sm text-muted">
             Across four courses, 36 lectures held so far.
           </p>
@@ -276,7 +276,7 @@ function BoardPanel() {
       <div className="panel flex flex-col justify-between p-6">
         <div>
           <p className="eyebrow text-accent">Flagged automatically</p>
-          <p className="mt-3 text-2xl font-semibold tracking-tight">
+          <p className="mt-3 text-2xl font-extrabold tracking-tight">
             Two courses are drifting.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">

@@ -221,7 +221,7 @@ export default function Home() {
                 { value: 96.4, decimals: 1, suffix: "%", label: "Average attendance" },
               ].map((item, index) => (
                 <Reveal key={item.label} delay={index * 70} className="group lg:border-l lg:border-line lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
-                  <p className="text-3xl font-semibold tracking-tight transition-transform duration-500 group-hover:-translate-y-1 sm:text-4xl">
+                  <p className="text-3xl font-extrabold tracking-tight transition-transform duration-500 group-hover:-translate-y-1 sm:text-4xl">
                     <Counter
                       value={item.value}
                       decimals={item.decimals || 0}
@@ -345,7 +345,7 @@ export default function Home() {
                         </p>
                       </div>
                       <p className="mt-6 flex items-baseline gap-3 border-t border-line pt-5">
-                        <span className="text-3xl font-semibold tracking-tight text-accent num">
+                        <span className="text-3xl font-extrabold tracking-tight text-accent num">
                           {person.stat}
                         </span>
                         <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint">
@@ -547,7 +547,7 @@ export default function Home() {
                   <li key={n} className="grid grid-cols-[auto_1fr] gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
                     <span className="font-mono text-sm text-accent num">{n}</span>
                     <span>
-                      <span className="block text-[0.9375rem] font-semibold">{title}</span>
+                      <span className="block text-[0.9375rem] font-bold">{title}</span>
                       <span className="mt-1 block text-sm leading-relaxed text-muted">
                         {body}
                       </span>
@@ -611,7 +611,7 @@ export default function Home() {
         {/* Closing */}
         <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <Reveal variant="scale">
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-gold-strong px-6 py-14 sm:px-12 sm:py-20">
+            <div className="relative overflow-hidden rounded-2xl border-2 border-[#171717] bg-gold-strong px-6 py-14 shadow-[8px_9px_0_#171717] sm:px-12 sm:py-20">
               <div aria-hidden="true" className="hairlines-dark pointer-events-none absolute inset-0" />
               <div
                 aria-hidden="true"
@@ -642,7 +642,7 @@ export default function Home() {
                   </Link>
                   <Link
                     href="/login"
-                    className="btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10"
+                    className="btn border-white bg-transparent text-white shadow-[5px_6px_0_#02210f] hover:bg-white/10 hover:shadow-[2px_3px_0_#02210f]"
                   >
                     Sign in
                   </Link>

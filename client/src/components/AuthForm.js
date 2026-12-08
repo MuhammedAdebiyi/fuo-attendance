@@ -46,7 +46,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <h1 className="text-[1.75rem] font-semibold tracking-[-0.02em]">
+      <h1 className="font-anton text-[2.5rem] uppercase leading-[1.05] tracking-tight">
         Sign in
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -55,7 +55,7 @@ export function LoginForm() {
 
       <div className="mt-8 space-y-5">
         <div>
-          <label htmlFor="login-id" className="mb-2 block text-sm font-medium">
+          <label htmlFor="login-id" className="mb-2 block text-sm font-bold">
             Email or matric number
           </label>
           <input
@@ -63,7 +63,7 @@ export function LoginForm() {
             name="id"
             type="text"
             autoComplete="username"
-            placeholder="you@fuo.edu.ng"
+            placeholder="you@example.com or FUO/22/1234"
             className={inputBase}
             value={values.id}
             onChange={update("id")}
@@ -77,7 +77,7 @@ export function LoginForm() {
 
         <div>
           <div className="mb-2 flex items-baseline justify-between">
-            <label htmlFor="login-password" className="block text-sm font-medium">
+            <label htmlFor="login-password" className="block text-sm font-bold">
               Password
             </label>
             <a href="mailto:attendance@fuo.edu.ng" className="text-xs text-muted hover:text-ink">
@@ -100,7 +100,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => setShow((prev) => !prev)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-muted transition-colors hover:text-ink"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-[#171717]/15 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wide text-muted transition-colors hover:border-[#171717]/40 hover:text-ink"
               aria-pressed={show}
             >
               {show ? "Hide" : "Show"}
@@ -123,7 +123,7 @@ export function LoginForm() {
       {notice && (
         <div
           role="status"
-          className="mt-6 rounded-[10px] border border-accent/25 bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover"
+          className="mt-6 rounded-xl border-2 border-[#171717] bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover shadow-[4px_5px_0_#171717]"
         >
           {notice.text}
         </div>
@@ -208,17 +208,18 @@ export function SignupForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <h1 className="text-[1.75rem] font-semibold tracking-[-0.02em]">
+      <h1 className="font-anton text-[2.5rem] uppercase leading-[1.05] tracking-tight">
         Create your account
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        For students of Fountain University. Lecturers, administrators and super
-        admins receive their accounts from the attendance office.
+        Students and lecturers of Fountain University can sign up with a
+        university email or any personal email you actually check.
+        Administrators are set up by the attendance office.
       </p>
 
       <div className="mt-8 space-y-5">
         <div>
-          <label htmlFor="signup-name" className="mb-2 block text-sm font-medium">
+          <label htmlFor="signup-name" className="mb-2 block text-sm font-bold">
             Full name
           </label>
           <input
@@ -235,14 +236,14 @@ export function SignupForm() {
         </div>
 
         <div>
-          <label htmlFor="signup-email" className="mb-2 block text-sm font-medium">
-            University email
+          <label htmlFor="signup-email" className="mb-2 block text-sm font-bold">
+            Email address
           </label>
           <input
             id="signup-email"
             type="email"
             autoComplete="email"
-            placeholder="you@fuo.edu.ng"
+            placeholder="you@example.com"
             className={inputBase}
             value={values.email}
             onChange={update("email")}
@@ -253,7 +254,7 @@ export function SignupForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="signup-matric" className="mb-2 block text-sm font-medium">
+            <label htmlFor="signup-matric" className="mb-2 block text-sm font-bold">
               Matric number
             </label>
             <input
@@ -268,7 +269,7 @@ export function SignupForm() {
             <ErrorText>{errors.matric}</ErrorText>
           </div>
           <div>
-            <label htmlFor="signup-dept" className="mb-2 block text-sm font-medium">
+            <label htmlFor="signup-dept" className="mb-2 block text-sm font-bold">
               Department
             </label>
             <select
@@ -294,7 +295,7 @@ export function SignupForm() {
         </div>
 
         <div>
-          <label htmlFor="signup-password" className="mb-2 block text-sm font-medium">
+          <label htmlFor="signup-password" className="mb-2 block text-sm font-bold">
             Password
           </label>
           <div className="relative">
@@ -311,7 +312,7 @@ export function SignupForm() {
             <button
               type="button"
               onClick={() => setShow((prev) => !prev)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-muted transition-colors hover:text-ink"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-[#171717]/15 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wide text-muted transition-colors hover:border-[#171717]/40 hover:text-ink"
               aria-pressed={show}
             >
               {show ? "Hide" : "Show"}
@@ -324,7 +325,7 @@ export function SignupForm() {
       {notice && (
         <div
           role="status"
-          className="mt-6 rounded-[10px] border border-accent/25 bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover"
+          className="mt-6 rounded-xl border-2 border-[#171717] bg-accent-soft px-4 py-3 text-sm leading-relaxed text-accent-hover shadow-[4px_5px_0_#171717]"
         >
           {notice.text}
         </div>

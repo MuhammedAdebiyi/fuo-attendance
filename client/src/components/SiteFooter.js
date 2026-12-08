@@ -17,7 +17,7 @@ const account = [
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-[#064a24] text-white">
+    <footer className="bg-[#08190f] text-white">
       <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -32,7 +32,7 @@ export default function SiteFooter() {
           </div>
 
           <nav aria-labelledby="footer-explore">
-            <h2 id="footer-explore" className="font-mono text-xs uppercase tracking-[0.1em] text-white/50">
+            <h2 id="footer-explore" className="text-xs font-bold uppercase tracking-[0.14em] text-[#4ade80]">
               Explore
             </h2>
             <ul className="mt-4 space-y-3">
@@ -40,7 +40,7 @@ export default function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="text-sm font-medium text-white/65 transition-colors hover:text-[#4ade80]"
                   >
                     {item.label}
                   </Link>
@@ -50,7 +50,7 @@ export default function SiteFooter() {
           </nav>
 
           <nav aria-labelledby="footer-account">
-            <h2 id="footer-account" className="font-mono text-xs uppercase tracking-[0.1em] text-white/50">
+            <h2 id="footer-account" className="text-xs font-bold uppercase tracking-[0.14em] text-[#4ade80]">
               Your account
             </h2>
             <ul className="mt-4 space-y-3">
@@ -58,7 +58,7 @@ export default function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="text-sm font-medium text-white/65 transition-colors hover:text-[#4ade80]"
                   >
                     {item.label}
                   </Link>
@@ -68,7 +68,7 @@ export default function SiteFooter() {
           </nav>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-white/50">Attendance office</h2>
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#4ade80]">Attendance office</h2>
             <address className="mt-4 space-y-1 text-sm not-italic leading-relaxed text-white/70">
               <p>Fountain University</p>
               <p>Oke-Osun, Osogbo</p>
@@ -76,7 +76,7 @@ export default function SiteFooter() {
             </address>
             <a
               href="mailto:attendance@fuo.edu.ng"
-              className="mt-4 inline-block text-sm text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+              className="mt-4 inline-block text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#4ade80] hover:decoration-[#4ade80]"
             >
               attendance@fuo.edu.ng
             </a>
